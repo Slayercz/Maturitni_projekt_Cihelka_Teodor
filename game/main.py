@@ -1,5 +1,7 @@
 import pygame
+import sys
 from settings import *
+import test
 pygame.init()
 pygame.font.init()
 
@@ -14,8 +16,13 @@ konec = pygame.USEREVENT + 1
 def game_menu():
     game_menu_running = True
     while game_menu_running:
-        screen.fill(GREEN)
-        pygame.display.flip()
+        test.game()
+
+
+        pygame.display.quit()
+        pygame.quit()
+        sys.exit()
+        
 
 
 
@@ -43,7 +50,9 @@ def settings_menu():
 def main_menu():
     main_menu_running = True
     while main_menu_running:
-        screen.fill(WHITE)
+        background = pygame.image.load('game/obrazky/background1.jpg')
+        background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+        screen.blit(background,(0,0))
         startGameText = font.render("Start Game", True, BLACK)
         startGameTextRect = startGameText.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2-100))
         startGameTextRect = startGameTextRect.inflate(120, 40)

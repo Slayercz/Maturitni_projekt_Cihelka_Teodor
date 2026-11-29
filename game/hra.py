@@ -1,5 +1,5 @@
 import pygame
-from settings import *
+from game.settings import *
 
 class Flappy(pygame.sprite.Sprite):
     def __init__(self):
