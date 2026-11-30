@@ -11,7 +11,7 @@ def game():
     clock = pygame.time.Clock()
     font = pygame.font.Font(None, 30)
 
-    background = pygame.image.load('game/obrazky/background.png')
+    background = pygame.image.load('Maturitni_projekt_Cihelka_Teodor/game/obrazky/background.png')
     background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
     scoretext = font.render("score", True, BLACK)

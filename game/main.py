@@ -14,15 +14,8 @@ running = True
 konec = pygame.USEREVENT + 1
 
 def game_menu():
-    game_menu_running = True
-    while game_menu_running:
-        test.game()
-
-
-        pygame.display.quit()
-        pygame.quit()
-        sys.exit()
-        
+    test.game()
+    main_menu()
 
 
 
@@ -50,30 +43,37 @@ def settings_menu():
 def main_menu():
     main_menu_running = True
     while main_menu_running:
-        background = pygame.image.load('game/obrazky/background1.jpg')
+        background = pygame.image.load('Maturitni_projekt_Cihelka_Teodor/game/obrazky/background1.jpg')
         background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
         screen.blit(background,(0,0))
+
         startGameText = font.render("Start Game", True, BLACK)
         startGameTextRect = startGameText.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2-100))
         startGameTextRect = startGameTextRect.inflate(120, 40)
         pygame.draw.rect(screen, BRIGHT_ORANGE, startGameTextRect)
         screen.blit(startGameText, startGameTextRect)
+
         settingsText = font.render("Settings", True, BLACK)
         settingsTextRect = settingsText.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 ))
         settingsTextRect = settingsTextRect.inflate(120, 40)
         pygame.draw.rect(screen, BRIGHT_BLUE, settingsTextRect)
         screen.blit(settingsText, settingsTextRect)
+
         exitText = font.render("Exit", True, BLACK)
         exitTextRect = exitText.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 100))
         exitTextRect = exitTextRect.inflate(120, 40)
         pygame.draw.rect(screen, BRIGHT_GREEN, exitTextRect)
         screen.blit(exitText, exitTextRect)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 main_menu_running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if exitTextRect.collidepoint(event.pos):
                     main_menu_running = False
+                    pygame.display.quit()
+                    pygame.quit()
+                    sys.exit()
                 if settingsTextRect.collidepoint(event.pos):
                     settings_menu()
                 if startGameTextRect.collidepoint(event.pos):
