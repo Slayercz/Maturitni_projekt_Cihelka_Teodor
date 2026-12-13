@@ -1,0 +1,6 @@
+stisk "start game" - zapne hru 
+stisk "settings" - otevře nastavení hry
+stisk "exit" - hra se vypne
+pohyb do leva - šipkou doleva
+pohyb doprava - šipkou doprava
+pokud je hráč zasažen houbou hra skončí

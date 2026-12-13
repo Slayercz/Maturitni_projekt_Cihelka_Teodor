@@ -43,7 +43,7 @@ def settings_menu():
 def main_menu():
     main_menu_running = True
     while main_menu_running:
-        background = pygame.image.load('Maturitni_projekt_Cihelka_Teodor/game/obrazky/background1.jpg')
+        background = pygame.image.load('game/obrazky/background1.jpg')
         background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
         screen.blit(background,(0,0))
 
