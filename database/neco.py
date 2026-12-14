@@ -1,10 +1,12 @@
+from pripojeni import *
 import mysql.connector
 
+
 mydb = mysql.connector.connect(
-    host = "dbs.spskladno.cz"
-    ,user = "student38"
-    ,password = "spsnet"
-    ,database = "vyuka38"
+    host = HOST
+    ,user = USER
+    ,password = PASSWORD
+    ,database = DATABASE
 )
 mycursor = mydb.cursor()
 
